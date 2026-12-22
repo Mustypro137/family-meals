@@ -27,7 +27,7 @@ header{position:relative;z-index:2;display:flex;align-items:center;justify-conte
 header b{font:800 22px/1.1 Gabarito,sans-serif}header small{display:block;color:inherit;opacity:.85}
 .av{width:52px;height:52px;border-radius:50%;flex:none}.av.s{width:34px;height:34px}.av.l{width:76px;height:76px}
 .on-field{background:var(--field);color:#fff}.on-field :focus-visible{outline-color:#fff}
-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;margin:auto;max-width:600px;height:var(--tabs);padding:6px 8px env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);box-shadow:0 -1px 0 var(--tile2)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;margin:auto;max-width:600px;height:var(--tabs);padding:6px 8px env(safe-area-inset-bottom,0px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);box-shadow:0 -1px 0 var(--tile2)}
 nav button{position:relative;display:grid;place-items:center;align-content:center;gap:3px;font-weight:700;font-size:15px;color:var(--soft);border-radius:18px}
 nav svg{width:30px;height:30px;padding:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}nav [aria-current]{color:var(--redtext)}nav [aria-current] svg{transform:translateY(-2px) scale(1.12)}
 nav i{position:absolute;top:4px;left:calc(50% + 8px);min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font:700 14px/22px Figtree,sans-serif;text-align:center;padding:0 5px}
@@ -76,6 +76,7 @@ section[id^=g-]{scroll-margin-top:14px;padding-top:30px}
 [aria-checked=true] .box{background:var(--full);border-color:var(--full)}[aria-checked=true] .box svg{stroke-dashoffset:0}.item [aria-checked=true] b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--soft)}
 .x{width:56px;height:60px;display:grid;place-items:center;color:var(--soft)}.x svg{width:22px;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
 input[type=text],input[type=password],input[type=number],input[type=date]{width:100%;min-height:60px;padding:12px 18px;border-radius:20px;border:2px solid var(--tile2);background:var(--bg);font-size:20px;-webkit-appearance:none;appearance:none}input:focus{outline:0;border-color:var(--red)}
+textarea{width:100%;padding:14px 18px;border-radius:20px;border:2px solid var(--tile2);background:var(--bg);color:inherit;font:400 19px/1.45 Figtree,system-ui,sans-serif;resize:vertical;field-sizing:content;min-height:110px}textarea:focus{outline:0;border-color:var(--red)}
 label{display:grid;gap:7px;font-weight:700}.err{color:var(--redtext);font-weight:700}
 
 /* sheets */
@@ -94,6 +95,10 @@ dialog::backdrop{background:#1a0602a8}
 .pad3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad3 button{min-height:68px;border-radius:24px;background:var(--tile);text-align:center;font:600 29px/1 Gabarito,sans-serif}.pad3 .wide{font-size:19px}
 .ing{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:2px solid var(--tile)}
 .code{font:800 38px/1 Gabarito,sans-serif;text-align:center;padding:22px 10px;border-radius:26px;background:var(--tile);user-select:all}
+/* recipes and roles */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;font-size:19px}.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tile2);font:800 20px/1 Gabarito,sans-serif}
+.note{padding:16px 18px;border-radius:22px;background:var(--tile)}.note b{font:800 20px/1.2 Gabarito,sans-serif}.note p{white-space:pre-line}
+.chef{display:inline-flex;align-items:center;gap:10px;margin-top:14px!important;font-size:20px}.role{display:block;font-weight:700;color:var(--redtext)}
 summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--redtext)}
 #toast{position:fixed;z-index:2147483647;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top,0px));margin:auto;max-width:540px;padding:16px 20px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:700;text-align:center;opacity:0;translate:0 -30px;pointer-events:none;transition:.3s}#toast.on{opacity:1;translate:0}#toast:popover-open{inset:auto 16px auto 16px;top:14px;border:0}
 .off{background:var(--warn);color:var(--warnink);text-align:center;padding:10px 16px;font-weight:700}
